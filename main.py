@@ -1,4 +1,8 @@
-"""Umbrella excuse entry: one sentence written to /output/entry.txt."""
+"""Umbrella excuse entry: one sentence written to /output/entry.txt.
+
+The umbrella speaks for itself: shameless, specific, almost
+reasonable. One sentence only, no title, no explanation.
+"""
 
 import os
 
@@ -14,6 +18,7 @@ ENTRY = (
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 200
+    assert ENTRY.endswith(".") and ". " not in ENTRY.replace("Mrs. ", "")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
